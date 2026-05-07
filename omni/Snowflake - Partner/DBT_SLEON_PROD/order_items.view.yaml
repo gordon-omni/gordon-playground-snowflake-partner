@@ -85,13 +85,13 @@ measures:
 
   food_revenue_pct:
     # Measure is defined by the 'food_revenue_pct' dbt metric (models/marts/order_items.yml)
-    sql: CAST(${food_revenue} AS DOUBLE) / CAST(${revenue} AS DOUBLE)
+    sql: CAST(${food_revenue} AS DOUBLE) / NULLIF(CAST(${revenue} AS DOUBLE), 0)
     label: Food Revenue %
     description: The % of order revenue from food.
 
   drink_revenue_pct:
     # Measure is defined by the 'drink_revenue_pct' dbt metric (models/marts/order_items.yml)
-    sql: CAST(${drink_revenue} AS DOUBLE) / CAST(${revenue} AS DOUBLE)
+    sql: CAST(${drink_revenue} AS DOUBLE) / NULLIF(CAST(${revenue} AS DOUBLE), 0)
     label: Drink Revenue %
     description: The % of order revenue from drinks.
 
