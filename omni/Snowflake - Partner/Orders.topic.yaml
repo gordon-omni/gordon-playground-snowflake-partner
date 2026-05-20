@@ -4,3 +4,5 @@ label: Orders
 # this is a conflicting comment
 joins:
   analytics_dev_schema_b__users_b: {}
+
+ai_context: this is the ai context
